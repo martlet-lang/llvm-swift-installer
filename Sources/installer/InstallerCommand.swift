@@ -7,11 +7,8 @@ struct InstallerCommand: ParsableCommand {
   func run() throws {
     do {
       let descriptor = try unsafe FileDescriptor.open(
-        "/opt/homebrew/lib/pkgconfig/llvm.pc",
-        .writeOnly,
-        options: [.create, .truncate],
-        permissions: [.ownerReadWrite, .groupRead, .otherRead]
-      )
+        "/opt/homebrew/lib/pkgconfig/llvm.pc", .writeOnly, options: [.create, .truncate],
+        permissions: [.ownerReadWrite, .groupRead, .otherRead])
       try descriptor.closeAfter {
         _ = try descriptor.writeAll(
           """
@@ -20,8 +17,7 @@ struct InstallerCommand: ParsableCommand {
           Version: 23.1.4
           Cflags: -I/opt/homebrew/Cellar/llvm/23.1.4/include
           Libs: -L/opt/homebrew/Cellar/llvm/23.1.4/lib -lLLVM-23
-          """.utf8
-        )
+          """.utf8)
       }
     } catch {
       throw StringError("Failed to install 'llvm.pc': \(error)")
@@ -30,11 +26,8 @@ struct InstallerCommand: ParsableCommand {
 
   static var configuration: CommandConfiguration {
     CommandConfiguration(
-      commandName: "llvm-swift-installer",
-      abstract: "Installer for llvm-swift on macOS.",
-      version: "1.0.0",
-      helpNames: .long
-    )
+      commandName: "llvm-swift-installer", abstract: "Installer for llvm-swift on macOS.",
+      version: "1.0.0", helpNames: .long)
   }
 }
 

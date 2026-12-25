@@ -19,7 +19,5 @@ let package = Package(
       swiftSettings: [
         .treatAllWarnings(as: .error), .strictMemorySafety(),
         .enableUpcomingFeature("ExistentialAny"), .enableUpcomingFeature("MemberImportVisibility"),
-      ]
-    )
-  ]
-)
+      ])
+  ])
