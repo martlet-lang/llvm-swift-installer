@@ -16,8 +16,5 @@ let package = Package(
         .product(name: "ArgumentParser", package: "swift-argument-parser"),
         .product(name: "SystemPackage", package: "swift-system"),
       ],
-      swiftSettings: [
-        .treatAllWarnings(as: .error), .strictMemorySafety(),
-        .enableUpcomingFeature("ExistentialAny"), .enableUpcomingFeature("MemberImportVisibility"),
-      ])
+      swiftSettings: [.treatAllWarnings(as: .error), .strictMemorySafety()])
   ])
